@@ -32,5 +32,9 @@
             <groupId>com.qiniu</groupId>
             <artifactId>qiniu-java-sdk</artifactId>
         </dependency>
+        <dependency>
+            <groupId>cn.com.mfish</groupId>
+            <artifactId>mf-storage-api</artifactId>
+        </dependency>
     </dependencies>
 </project>
