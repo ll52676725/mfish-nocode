@@ -19,8 +19,7 @@
     <dependencies>
         <dependency>
             <groupId>cn.com.mfish</groupId>
-            <artifactId>mf-sys</artifactId>
-            <version>${mfish.version}</version>
+            <artifactId>mf-common-captcha</artifactId>
         </dependency>
         <dependency>
             <groupId>cn.com.mfish</groupId>
@@ -39,7 +38,18 @@
         </dependency>
         <dependency>
             <groupId>cn.com.mfish</groupId>
-            <artifactId>mf-common-captcha</artifactId>
+            <artifactId>mf-sys</artifactId>
+            <version>${mfish.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>cn.com.mfish</groupId>
+            <artifactId>mf-web</artifactId>
+            <version>${mfish.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>cn.com.mfish</groupId>
+            <artifactId>mf-openai</artifactId>
+            <version>${mfish.version}</version>
         </dependency>
     </dependencies>
     <build>
