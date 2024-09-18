@@ -61,6 +61,8 @@ public class DemoImportExport extends BaseEntity<String> {
     @ExcelProperty("支付类型")
     @Schema(description = "支付类型")
     private Short payType;
+    @Schema(description = "支付凭证")
+    private String payCert;
     @JsonFormat(timezone = "GMT+8", pattern = "yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @ExcelProperty("支付时间")
