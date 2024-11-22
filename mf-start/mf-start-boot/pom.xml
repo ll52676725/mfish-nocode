@@ -44,6 +44,21 @@
         </dependency>
         <dependency>
             <groupId>cn.com.mfish</groupId>
+            <artifactId>mf-nocode</artifactId>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/lib/mf-nocode-${mfish.version}.jar</systemPath>
+            <version>${mfish.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>cn.com.mfish</groupId>
+            <artifactId>mf-common-bi</artifactId>
+            <scope>system</scope>
+            <classifier>pg</classifier>
+            <systemPath>${project.basedir}/lib/mf-common-bi-${mfish.version}-pg.jar</systemPath>
+            <version>${mfish.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>cn.com.mfish</groupId>
             <artifactId>mf-common-api</artifactId>
             <version>${mfish.version}</version>
         </dependency>
@@ -63,6 +78,9 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <includeSystemScope>true</includeSystemScope>
+                </configuration>
                 <version>3.3.3</version>
                 <executions>
                     <execution>
