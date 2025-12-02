@@ -1,6 +1,8 @@
 package cn.com.mfish.sys.controller;
 
 import cn.com.mfish.common.code.vo.CodeVo;
+import cn.com.mfish.common.code.vo.SmartCodeRequest;
+import cn.com.mfish.common.code.vo.SmartCodeResponse;
 import cn.com.mfish.common.core.enums.OperateType;
 import cn.com.mfish.common.core.web.PageResult;
 import cn.com.mfish.common.core.web.ReqPage;
@@ -14,6 +16,7 @@ import cn.com.mfish.sys.entity.CodeBuild;
 import cn.com.mfish.sys.req.ReqCodeBuild;
 import cn.com.mfish.sys.req.ReqMenuCreate;
 import cn.com.mfish.sys.service.CodeBuildService;
+import cn.com.mfish.sys.service.SmartCodeService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.github.pagehelper.PageHelper;
 import io.swagger.v3.oas.annotations.Operation;
@@ -41,6 +44,8 @@ import java.util.List;
 public class CodeBuildController {
     @Resource
     private CodeBuildService codeBuildService;
+    @Resource
+    private SmartCodeService smartCodeService;
 
     /**
      * 分页列表查询
@@ -156,4 +161,18 @@ public class CodeBuildController {
         return codeBuildService.createMenu(reqMenuCreate);
     }
 
+    /**
+     * 智能生成代码
+     *
+     * @param request 智能代码生成请求
+     * @return 生成结果
+     */
+    @Log(title = "智能生成代码", operateType = OperateType.QUERY)
+    @Operation(summary = "智能生成代码", description = "通过自然语言描述自动生成代码")
+    @PostMapping("/smartGenerate")
+    @RequiresPermissions("sys:codeBuild:query")
+    public Result<SmartCodeResponse> smartGenerate(@RequestBody SmartCodeRequest request) {
+        return smartCodeService.generateCode(request);
+    }
 }
+
