@@ -27,6 +27,11 @@
             <artifactId>mf-common-cloud</artifactId>
             <version>${mfish.version}</version>
         </dependency>
+        <dependency>
+            <groupId>cn.com.mfish</groupId>
+            <artifactId>mf-common-ai</artifactId>
+            <version>${mfish.version}</version>
+        </dependency>
     </dependencies>
     <build>
         <finalName>mf-ai</finalName>
